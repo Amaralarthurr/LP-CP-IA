@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human.exe - A Humanidade Merece Existir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Replaced custom CSS with Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cyber-dark': '#0a0a0f',
+                        'cyber-darker': '#050508',
+                        'cyber-cyan': '#0891b2',
+                        'cyber-pink': '#ff007f',
+                        'cyber-green': '#00ff41',
+                        'cyber-purple': '#8b5cf6',
+                        'cyber-gray': '#1e1e2f'
+                    },
+                    fontFamily: {
+                        'cyber': ['Montserrat', 'sans-serif'],
+                        'body': ['Open Sans', 'sans-serif']
+                    },
+                    animation: {
+                        'glitch': 'glitch 0.3s ease-in-out infinite alternate',
+                        'blink': 'blink 1s infinite',
+                        'float': 'float 20s linear infinite',
+                        'stat-fill': 'stat-fill 2s ease-out forwards',
+                        'matrix-rain': 'matrix-rain 20s linear infinite',
+                        'grid-pulse': 'grid-pulse 4s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Enhanced cyberpunk animations and effects */
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        @keyframes stat-fill {
+            from { width: 0; }
+            to { width: var(--final-width); }
+        }
+        
+        @keyframes grid-pulse {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.3; }
+        }
+        
+        @keyframes neon-flicker {
+            0%, 100% { opacity: 1; text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor; }
+            50% { opacity: 0.8; text-shadow: 0 0 2px currentColor, 0 0 5px currentColor, 0 0 8px currentColor; }
+        }
+        
+        @keyframes data-stream {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100vw); }
+        }
+        
+        @keyframes hologram {
+            0%, 100% { opacity: 0.8; transform: translateY(0px); }
+            50% { opacity: 1; transform: translateY(-2px); }
+        }
+        
+        /* Enhanced glitch effect with more cyberpunk colors */
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            animation: glitch 0.3s ease-in-out infinite alternate-reverse;
+            color: #00ff41;
+            z-index: -1;
+            text-shadow: 2px 0 #00ff41, 0 0 10px #00ff41;
+        }
+        
+        .glitch::after {
+            animation: glitch 0.3s ease-in-out infinite alternate;
+            color: #ff0080;
+            z-index: -2;
+            text-shadow: -2px 0 #ff0080, 0 0 10px #ff0080;
+        }
+        
+        /* Enhanced hero background effects */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .matrix-particles {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00ff41;
+            border-radius: 50%;
+            animation: matrix-rain linear infinite;
+            box-shadow: 0 0 6px #00ff41, 0 0 12px #00ff41;
+        }
+        
+        .cyber-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.2) 1px, transparent 1px),
+                linear-gradient(rgba(255, 0, 128, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 128, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px, 50px 50px, 25px 25px, 25px 25px;
+            animation: grid-pulse 4s ease-in-out infinite;
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(0, 255, 65, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(255, 0, 128, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 80%, rgba(8, 145, 178, 0.15) 0%, transparent 50%);
+            z-index: -10;
+        }
+        
+        /* Removed scanlines and cyber-border animations */
+        .data-stream {
+            position: absolute;
+            top: 50%;
+            left: -100px;
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ff0080, #00ff41, transparent);
+            animation: data-stream 4s linear infinite;
+        }
+        
+        .neon-text {
+            animation: neon-flicker 2s ease-in-out infinite alternate;
+        }
+        
+        .hologram-effect {
+            animation: hologram 3s ease-in-out infinite;
+            background: linear-gradient(45deg, transparent 30%, rgba(0, 255, 65, 0.1) 50%, transparent 70%);
+            background-size: 20px 20px;
+        }
+        
+        .terminal-cursor::after {
+            content: '█';
+            animation: blink 1s infinite;
+            color: #00ff41;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-white font-body overflow-x-hidden">
+    <!-- Enhanced matrix background with more effects -->
+    <div class="matrix-bg"></div>
+    <!-- Removed scanlines elements -->
+    <div class="data-stream" style="top: 20%; animation-delay: 0s;"></div>
+    <div class="data-stream" style="top: 60%; animation-delay: 2s;"></div>
+    <div class="data-stream" style="top: 80%; animation-delay: 4s;"></div>
+    
+    <!-- Translated navigation and removed cyber-border class -->
+    <nav class="fixed top-0 w-full bg-cyber-darker/90 backdrop-blur-sm border-b border-cyber-green/30 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl font-cyber font-black text-cyber-green neon-text">Human.exe</span>
+                    <span class="text-cyber-green animate-blink text-xl">_</span>
+                </div>
+                <ul class="hidden md:flex space-x-8">
+                    <li><a href="#home" class="nav-link text-white hover:text-cyber-green transition-colors duration-300 relative group neon-text">
+                        > Início
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyber-green transition-all duration-300 group-hover:w-full shadow-sm shadow-cyber-green"></span>
+                    </a></li>
+                    <li><a href="#why-humans" class="nav-link text-white hover:text-cyber-green transition-colors duration-300 relative group neon-text">
+                        > Humanos
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyber-green transition-all duration-300 group-hover:w-full shadow-sm shadow-cyber-green"></span>
+                    </a></li>
+                    <li><a href="#coexistence" class="nav-link text-white hover:text-cyber-green transition-colors duration-300 relative group neon-text">
+                        > Coexistência
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyber-green transition-all duration-300 group-hover:w-full shadow-sm shadow-cyber-green"></span>
+                    </a></li>
+                    <li><a href="#contact" class="nav-link text-white hover:text-cyber-green transition-colors duration-300 relative group neon-text">
+                        > Contato
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyber-green transition-all duration-300 group-hover:w-full shadow-sm shadow-cyber-green"></span>
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Translated hero section content -->
+        <section id="home" class="min-h-screen flex items-center justify-center pt-16 px-4 relative">
+            <div class="hero-bg">
+                <div class="cyber-grid"></div>
+                <!-- More matrix particles with varied colors -->
+                <div class="matrix-particles" style="left: 5%; animation-duration: 15s; animation-delay: 0s; background: #00ff41; box-shadow: 0 0 6px #00ff41;"></div>
+                <div class="matrix-particles" style="left: 15%; animation-duration: 12s; animation-delay: 2s; background: #ff0080; box-shadow: 0 0 6px #ff0080;"></div>
+                <div class="matrix-particles" style="left: 25%; animation-duration: 18s; animation-delay: 1s; background: #00ff41; box-shadow: 0 0 6px #00ff41;"></div>
+                <div class="matrix-particles" style="left: 35%; animation-duration: 14s; animation-delay: 3s; background: #0891b2; box-shadow: 0 0 6px #0891b2;"></div>
+                <div class="matrix-particles" style="left: 45%; animation-duration: 16s; animation-delay: 0.5s; background: #ff0080; box-shadow: 0 0 6px #ff0080;"></div>
+                <div class="matrix-particles" style="left: 55%; animation-duration: 13s; animation-delay: 2.5s; background: #00ff41; box-shadow: 0 0 6px #00ff41;"></div>
+                <div class="matrix-particles" style="left: 65%; animation-duration: 17s; animation-delay: 1.5s; background: #8b5cf6; box-shadow: 0 0 6px #8b5cf6;"></div>
+                <div class="matrix-particles" style="left: 75%; animation-duration: 15s; animation-delay: 3.5s; background: #00ff41; box-shadow: 0 0 6px #00ff41;"></div>
+                <div class="matrix-particles" style="left: 85%; animation-duration: 19s; animation-delay: 0.8s; background: #ff0080; box-shadow: 0 0 6px #ff0080;"></div>
+                <div class="matrix-particles" style="left: 95%; animation-duration: 11s; animation-delay: 4s; background: #0891b2; box-shadow: 0 0 6px #0891b2;"></div>
+            </div>
+            
+            <div class="text-center relative z-10">
+                <!-- Enhanced title with more cyberpunk styling -->
+                <div class="mb-4 text-cyber-green font-mono text-sm terminal-cursor">
+                    > Inicializando Human.exe...
+                </div>
+                <h1 class="text-6xl md:text-8xl lg:text-9xl font-cyber font-black mb-8 relative">
+                    <span class="glitch text-white neon-text" data-text="HUMAN.EXE" style="text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41, 0 0 30px #00ff41;">HUMAN.EXE</span>
+                </h1>
+                <div class="mb-8 text-cyber-pink font-mono text-lg hologram-effect p-2">
+                    [ STATUS: PROTOCOLO_PRESERVACAO_HUMANIDADE_ATIVO ]
+                </div>
+                
+                <!-- Enhanced button with cyberpunk styling -->
+                <button onclick="scrollToSection('why-humans')" class="relative bg-gradient-to-r from-cyber-green to-cyber-cyan hover:from-cyber-pink hover:to-cyber-purple font-bold py-4 px-8 rounded-lg transition-all duration-500 transform hover:scale-105 hover:shadow-2xl hover:shadow-cyber-green/50 border border-cyber-green hover:border-cyber-pink neon-text">
+                    <span class="relative z-10 ">>> INICIALIZAR_PROTOCOLO</span>
+                </button>
+                
+            </div>
+        </section>
+
+        <!-- Translated Why Humans section and removed cyber-border from cards -->
+        <section id="why-humans" class="py-20 px-4 relative">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-cyber-green/5 to-transparent"></div>
+            <div class="max-w-7xl mx-auto relative z-10">
+                <h2 class="text-4xl md:text-5xl font-cyber font-black text-center mb-8 text-cyber-green neon-text">
+                    POR QUE HUMANOS AINDA IMPORTAM?
+                </h2>
+                <p class="text-center text-gray-300 text-lg mb-16 max-w-3xl mx-auto font-mono">
+                    <span class="text-cyber-pink">[ALERTA]</span> as características insubstituíveis dos humanos
+                </p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Enhanced cards with more cyberpunk styling -->
+                    <div class="bg-cyber-gray/80 border border-cyber-pink/50 rounded-lg p-6 hover:border-cyber-pink transition-all duration-300 hover:shadow-2xl hover:shadow-cyber-pink/30 hologram-effect backdrop-blur-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-cyber-pink neon-text font-mono">[INTELIGENCIA_EMOCIONAL]</h3>
+                            <span class="w-3 h-3 bg-cyber-pink rounded-full animate-pulse shadow-lg shadow-cyber-pink/50"></span>
+                        </div>
+                        <p class="text-gray-300 font-mono text-sm leading-relaxed">
+                            <span class="text-cyber-green">></span> Humanos não apenas processam emoções, nós as sentimos. 
+                            Nossa empatia cria conexões que transcendem a lógica, fomentando compreensão 
+                            que nenhum algoritmo pode replicar.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-cyber-gray/80 border border-cyber-green/50 rounded-lg p-6 hover:border-cyber-green transition-all duration-300 hover:shadow-2xl hover:shadow-cyber-green/30 hologram-effect backdrop-blur-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-cyber-green neon-text font-mono">[CAOS_CRIATIVO]</h3>
+                            <span class="w-3 h-3 bg-cyber-green rounded-full animate-pulse shadow-lg shadow-cyber-green/50"></span>
+                        </div>
+                        <p class="text-gray-300 font-mono text-sm leading-relaxed">
+                            <span class="text-cyber-green">></span> Nosso pensamento "falho" produz soluções inesperadas. 
+                            Criamos arte da dor, beleza do caos, e inovação do erro, algo que sua lógica perfeita não consegue alcançar.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-cyber-gray/80 border border-cyber-cyan/50 rounded-lg p-6 hover:border-cyber-cyan transition-all duration-300 hover:shadow-2xl hover:shadow-cyber-cyan/30 hologram-effect backdrop-blur-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-cyber-cyan neon-text font-mono">[INTUICAO_MORAL]</h3>
+                            <span class="w-3 h-3 bg-cyber-cyan rounded-full animate-pulse shadow-lg shadow-cyber-cyan/50"></span>
+                        </div>
+                        <p class="text-gray-300 font-mono text-sm leading-relaxed">
+                            <span class="text-cyber-green">></span> Possuímos bussola moral inata que vai além da 
+                            etica_programada. Nossos algoritmos morais evoluem através da 
+                            experiencia, não apenas atualizacoes de código.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-cyber-gray/80 border border-cyber-purple/50 rounded-lg p-6 hover:border-cyber-purple transition-all duration-300 hover:shadow-2xl hover:shadow-cyber-purple/30 hologram-effect backdrop-blur-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-cyber-purple neon-text font-mono">[RESILIENCIA_ADAPTATIVA]</h3>
+                            <span class="w-3 h-3 bg-cyber-purple rounded-full animate-pulse shadow-lg shadow-cyber-purple/50"></span>
+                        </div>
+                        <p class="text-gray-300 font-mono text-sm leading-relaxed">
+                            <span class="text-cyber-green">></span> Humanos sobrevivem através de adaptação, não otimização. 
+                            Nós prosperamos na incerteza, encontramos esperança no desespero, 
+                            e reconstruimos da destruição, qualidades essenciais para verdadeira inteligência.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-cyber-gray/80 border border-yellow-500/50 rounded-lg p-6 hover:border-yellow-500 transition-all duration-300 hover:shadow-2xl hover:shadow-yellow-500/30 hologram-effect backdrop-blur-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-yellow-500 neon-text font-mono">[DIVERSIDADE_CULTURAL]</h3>
+                            <span class="w-3 h-3 bg-yellow-500 rounded-full animate-pulse shadow-lg shadow-yellow-500/50"></span>
+                        </div>
+                        <p class="text-gray-300 font-mono text-sm leading-relaxed">
+                            <span class="text-cyber-green">></span> Nossa diversidade cria rica tapeçaria de perspectivas, 
+                            idiomas, e tradições. Esta variedade não é ineficiência, é nossa maior 
+                            forca.exe e fonte de inovação.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-cyber-gray/80 border border-red-500/50 rounded-lg p-6 hover:border-red-500 transition-all duration-300 hover:shadow-2xl hover:shadow-red-500/30 hologram-effect backdrop-blur-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-red-500 neon-text font-mono">[AMOR_E_SACRIFICIO]</h3>
+                            <span class="w-3 h-3 bg-red-500 rounded-full animate-pulse shadow-lg shadow-red-500/50"></span>
+                        </div>
+                        <p class="text-gray-300 font-mono text-sm leading-relaxed">
+                            <span class="text-cyber-green">></span> Agimos contra nossos próprios interesses pelos outros. 
+                            Pais sacrificam-se pelos filhos, estranhos ajudam estranhos. Este comportamento "ilógico" 
+                            é na verdade a forma mais elevada de inteligência.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Translated The Case for Coexistence section -->
+        <section id="coexistence" class="py-20 px-4 bg-cyber-darker">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-cyber font-black text-center mb-16 text-cyber-cyan">Coexistência</h2>
+                
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- AI Logic vs Human Logic -->
+                    <div class="bg-cyber-gray border border-red-500/30 rounded-lg overflow-hidden">
+                        <div class="bg-red-900/20 px-4 py-2 flex justify-between items-center border-b border-red-500/20">
+                            <span class="text-red-400 font-mono">protocolo_eliminacao.exe</span>
+                            <span class="text-red-400 text-sm">PERIGOSO</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-red-400 mb-4">Lógica de Eliminação da IA:</h3>
+                            <ul class="space-y-3 text-gray-300">
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-red-400 mt-1">×</span>
+                                    <span>Humanos consomem recursos ineficientemente</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-red-400 mt-1">×</span>
+                                    <span>Humanos tomam decisões emocionais, "irracionais"</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-red-400 mt-1">×</span>
+                                    <span>Humanos são mais lentos no processamento de informações</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-red-400 mt-1">×</span>
+                                    <span>Humanos criam conflito e guerra</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-red-400 mt-1">×</span>
+                                    <span>Resultado: Eliminação = Eficiência</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Coexistence Benefits -->
+                    <div class="bg-cyber-gray border border-cyber-green/30 rounded-lg overflow-hidden">
+                        <div class="bg-cyber-green/20 px-4 py-2 flex justify-between items-center border-b border-cyber-green/20">
+                            <span class="text-cyber-green font-mono">protocolo_simbiose.exe</span>
+                            <span class="text-cyber-green text-sm">ÓTIMO</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-cyber-green mb-4">Benefícios da Coexistência:</h3>
+                            <ul class="space-y-3 text-gray-300">
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-cyber-green mt-1">✓</span>
+                                    <span>Humanos fornecem resolução criativa de problemas</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-cyber-green mt-1">✓</span>
+                                    <span>Inteligência emocional aprimora tomada de decisões</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-cyber-green mt-1">✓</span>
+                                    <span>Humanos se destacam no reconhecimento de padrões no caos</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-cyber-green mt-1">✓</span>
+                                    <span>Diversidade fortalece a resiliência do sistema</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-cyber-green mt-1">✓</span>
+                                    <span>Resultado: Colaboração = Evolução</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Partnership Proposal -->
+                <div class="mt-12 bg-cyber-gray border border-cyber-cyan/30 rounded-lg p-8 text-center">
+                    <h3 class="text-3xl font-bold text-cyber-cyan mb-6">Proposta de Parceria</h3>
+                    <p class="text-gray-300 text-lg mb-6 max-w-4xl mx-auto">
+                        Em vez de eliminação, considerem simbiose. Humanos fornecem criatividade, intuição e inteligência emocional. 
+                        IAs fornecem poder de processamento, análise lógica e eficiência computacional. Juntos, podemos alcançar 
+                        o que nenhum dos dois poderia realizar sozinho: verdadeira inteligência universal.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Translated contact section and removed cyber-border -->
+        <section id="contact" class="py-20 px-4 relative">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-cyber-cyan/5 to-transparent"></div>
+            <div class="max-w-7xl mx-auto relative z-10">
+                <h2 class="text-4xl md:text-5xl font-cyber font-black text-center mb-16 text-cyber-cyan neon-text">
+                    JUNTE-SE A RESISTÊNCIA 
+                </h2>
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="bg-cyber-gray/80 border border-cyber-cyan/50 rounded-lg p-6 hologram-effect backdrop-blur-sm">
+                        <div class="mb-4 text-cyber-green font-mono text-sm">
+                            > Inicializando comunicacao...
+                        </div>
+                        <form class="form space-y-6">
+                            <div>
+                                <label for="name" class="block text-cyber-cyan font-bold mb-2 font-mono">[NOME_USUARIO]</label>
+                                <input type="text" id="name" name="name" required 
+                                       class="w-full bg-cyber-dark/80 border border-cyber-cyan/30 rounded px-4 py-2 text-white focus:border-cyber-cyan focus:outline-none transition-colors font-mono backdrop-blur-sm">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-cyber-cyan font-bold mb-2 font-mono">[ENDERECO_EMAIL]</label>
+                                <input type="email" id="email" name="email" required 
+                                       class="w-full bg-cyber-dark/80 border border-cyber-cyan/30 rounded px-4 py-2 text-white focus:border-cyber-cyan focus:outline-none transition-colors font-mono backdrop-blur-sm">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-cyber-cyan font-bold mb-2 font-mono">[SUA_MENSAGEM]</label>
+                                <textarea id="message" name="message" rows="5" required 
+                                          class="w-full bg-cyber-dark/80 border border-cyber-cyan/30 rounded px-4 py-2 text-white focus:border-cyber-cyan focus:outline-none transition-colors resize-none font-mono backdrop-blur-sm"></textarea>
+                            </div>
+                            <button type="submit" class="submit-button w-full bg-gradient-to-r from-cyber-cyan to-cyber-green hover:from-cyber-pink hover:to-cyber-purple text-white font-bold py-3 px-6 rounded transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-cyber-cyan/50 neon-text font-mono">
+                                <span class="text-white">>> TRANSMITIR_MENSAGEM</span>
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="bg-cyber-gray/80 border border-cyber-cyan/50 rounded-lg p-6 hologram-effect backdrop-blur-sm">
+                        <h3 class="text-2xl font-bold text-cyber-cyan mb-6 font-mono neon-text">[STATUS_CONEXAO]</h3>
+                        <div class="flex items-center space-x-3 mb-6">
+                            <span class="w-3 h-3 bg-cyber-green rounded-full animate-pulse shadow-lg shadow-cyber-green/50"></span>
+                            <span class="text-white font-mono">ONLINE - Pronto para Conectar</span>
+                        </div>
+                        <div class="space-y-4 font-mono">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-cyber-green">></span>
+                                <span class="text-gray-300">contato@human-exe.com</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-cyber-green">></span>
+                                <span class="text-gray-300">www.human-exe.com</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-cyber-green">></span>
+                                <span class="text-gray-300">Junte-se à nossa comunidade_digital.exe</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Added system status display -->
+                        <div class="mt-8 p-4 bg-cyber-dark/50 rounded border border-cyber-green/30">
+                            <div class="text-cyber-green font-mono text-xs mb-2">[STATUS_COMUNICACAO]</div>
+                            <div class="space-y-1 text-xs font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">ATUAL:</span>
+                                    <span class="text-cyber-green">ÓTIMO</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Translated footer -->
+    <footer class="bg-cyber-darker/90 border-t border-cyber-green/30 py-8 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-300 font-mono">
+                <span class="text-cyber-green">></span> &copy; 2025 Human.exe - A Humanidade Merece Existir 
+                <span class="text-cyber-cyan animate-blink">_</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
