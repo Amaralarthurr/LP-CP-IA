@@ -32,7 +32,9 @@
                         'float': 'float 20s linear infinite',
                         'stat-fill': 'stat-fill 2s ease-out forwards',
                         'matrix-rain': 'matrix-rain 20s linear infinite',
-                        'grid-pulse': 'grid-pulse 4s ease-in-out infinite'
+                        'grid-pulse': 'grid-pulse 4s ease-in-out infinite',
+                        'badge-glow': 'badge-glow 2s ease-in-out infinite alternate',
+                        'pulse': 'pulse 1s infinite'
                     }
                 }
             }
@@ -79,6 +81,16 @@
             50% { opacity: 1; transform: translateY(-2px); }
         }
         
+        @keyframes badge-glow {
+            0% { box-shadow: 0 0 15px rgba(139, 92, 246, 0.5); }
+            100% { box-shadow: 0 0 25px rgba(139, 92, 246, 0.8); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
         /* Enhanced glitch effect with more cyberpunk colors */
         .glitch::before,
         .glitch::after {
@@ -94,7 +106,7 @@
             animation: glitch 0.3s ease-in-out infinite alternate-reverse;
             color: #00ff41;
             z-index: -1;
-            text-shadow: 2px 0 #00ff41, 0 0 10px #00ff41;
+            text-shadow: 2px 0 #00ff41, 0 0 10px #00ff41, 0 0 30px #00ff41;
         }
         
         .glitch::after {
@@ -179,6 +191,58 @@
             animation: blink 1s infinite;
             color: #00ff41;
         }
+        
+        /* Quiz-specific styles */
+        .quiz-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .quiz-badge.locked {
+            border-color: #374151;
+            background: #1f2937;
+            opacity: 0.5;
+        }
+        
+        .quiz-badge.unlocked {
+            border-color: #8b5cf6;
+            background: linear-gradient(45deg, #8b5cf6, #ec4899);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+            animation: badge-glow 2s ease-in-out infinite alternate;
+        }
+        
+        .quiz-option {
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            transform: translateX(5px);
+            border-color: #00ff41;
+        }
+        
+        .quiz-option.correct {
+            border-color: #00ff41;
+            background: rgba(0, 255, 65, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+        }
+        
+        .quiz-option.incorrect {
+            border-color: #ff0080;
+            background: rgba(255, 0, 128, 0.1);
+            box-shadow: 0 0 15px rgba(255, 0, 128, 0.3);
+        }
+        
+        .timer-warning {
+            color: #ff0080 !important;
+            animation: pulse 1s infinite;
+        }
     </style>
 </head>
 <body class="bg-cyber-dark text-white font-body overflow-x-hidden">
@@ -208,6 +272,10 @@
                     </a></li>
                     <li><a href="#coexistence" class="nav-link text-white hover:text-cyber-green transition-colors duration-300 relative group neon-text">
                         > Coexistência
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyber-green transition-all duration-300 group-hover:w-full shadow-sm shadow-cyber-green"></span>
+                    </a></li>
+                    <li><a href="#quiz" class="nav-link text-white hover:text-cyber-green transition-colors duration-300 relative group neon-text">
+                        > Quiz
                         <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyber-green transition-all duration-300 group-hover:w-full shadow-sm shadow-cyber-green"></span>
                     </a></li>
                     <li><a href="#contact" class="nav-link text-white hover:text-cyber-green transition-colors duration-300 relative group neon-text">
@@ -301,7 +369,7 @@
                         <p class="text-gray-300 font-mono text-sm leading-relaxed">
                             <span class="text-cyber-green">></span> Possuímos bussola moral inata que vai além da 
                             etica_programada. Nossos algoritmos morais evoluem através da 
-                            experiencia, não apenas atualizacoes de código.
+                            experiência, não apenas atualizacoes de código.
                         </p>
                     </div>
                     
@@ -344,7 +412,242 @@
             </div>
         </section>
 
-        <!-- Translated The Case for Coexistence section -->
+        <!-- Quiz Section - Gamified Human-AI Coexistence Quiz -->
+        <section id="quiz" class="py-20 px-4 bg-cyber-darker relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-cyber-pink/10 via-transparent to-cyber-green/10"></div>
+            <div class="max-w-7xl mx-auto relative z-10">
+                <h2 class="text-4xl md:text-5xl font-cyber font-black text-center mb-8 text-cyber-pink neon-text">
+                    QUIZ: COEXISTÊNCIA IA-HUMANO
+                </h2>
+                <p class="text-center text-gray-300 text-lg mb-12 max-w-3xl mx-auto font-mono">
+                    <span class="text-cyber-pink">[TESTE_CONHECIMENTO]</span> Avalie seu entendimento sobre a coexistência entre humanos e inteligência artificial
+                </p>
+
+                <!-- Quiz Interface -->
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Quiz Stats Panel -->
+                    <div class="bg-cyber-gray/80 border border-cyber-green/50 rounded-lg p-6 hologram-effect backdrop-blur-sm">
+                        <h3 class="text-xl font-bold text-cyber-green mb-4 font-mono neon-text">[STATUS_QUIZ]</h3>
+                        
+                        <!-- Progress Bar -->
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm font-mono mb-1">
+                                <span class="text-cyber-cyan">PROGRESSO</span>
+                                <span class="text-white" id="quiz-progress">0/10</span>
+                            </div>
+                            <div class="w-full bg-cyber-dark rounded-full h-3 border border-cyber-cyan/30">
+                                <div class="bg-gradient-to-r from-cyber-cyan to-cyber-green h-3 rounded-full transition-all duration-500" 
+                                     id="quiz-progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-cyber-pink font-mono">PONTUAÇÃO:</span>
+                                <span class="text-white font-bold" id="quiz-score">0</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-cyber-cyan font-mono">ACERTOS:</span>
+                                <span class="text-white font-bold" id="quiz-correct">0</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-cyber-green font-mono">STREAK:</span>
+                                <span class="text-white font-bold" id="quiz-streak">0</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-yellow-500 font-mono">TEMPO:</span>
+                                <span class="text-white font-bold" id="quiz-timer">--</span>
+                            </div>
+                        </div>
+
+                        <!-- Achievements -->
+                        <div class="mt-6">
+                            <h4 class="text-cyber-purple font-mono font-bold mb-3">[CONQUISTAS]</h4>
+                            <div class="grid grid-cols-2 gap-2" id="quiz-achievements">
+                                <div class="quiz-badge locked" data-badge="first-correct" title="Primeira Resposta Correta">
+                                    <span class="text-xs">🎯</span>
+                                </div>
+                                <div class="quiz-badge locked" data-badge="streak-3" title="3 Acertos Seguidos">
+                                    <span class="text-xs">🔥</span>
+                                </div>
+                                <div class="quiz-badge locked" data-badge="perfect-score" title="Pontuação Perfeita">
+                                    <span class="text-xs">💎</span>
+                                </div>
+                                <div class="quiz-badge locked" data-badge="speed-demon" title="Resposta Rápida">
+                                    <span class="text-xs">⚡</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Area -->
+                    <div class="bg-cyber-gray/80 border border-cyber-pink/50 rounded-lg p-6 hologram-effect backdrop-blur-sm">
+                        <!-- Quiz Screen -->
+                        <div id="quiz-screen" class="min-h-96">
+                            <!-- Welcome Screen -->
+                            <div id="quiz-welcome" class="text-center">
+                                <div class="mb-6">
+                                    <div class="text-6xl mb-4">🤖🧠👥</div>
+                                    <h3 class="text-2xl font-bold text-cyber-pink mb-4 font-mono">TESTE INICIADO</h3>
+                                    <p class="text-gray-300 font-mono text-sm mb-6">
+                                        Responda 10 perguntas sobre coexistência entre humanos e IA. 
+                                        Cada resposta correta vale pontos. Seja rápido para bônus!
+                                    </p>
+                                </div>
+                                <button onclick="startQuiz()" 
+                                        class="bg-gradient-to-r from-cyber-pink to-cyber-purple hover:from-cyber-green hover:to-cyber-cyan font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-cyber-pink/50 neon-text font-mono">
+                                    >>> INICIAR QUIZ
+                                </button>
+                            </div>
+
+                            <!-- Question Screen -->
+                            <div id="quiz-question" class="hidden">
+                                <div class="text-center mb-6">
+                                    <div class="text-cyber-pink font-mono text-sm mb-2" id="question-number">PERGUNTA 1/10</div>
+                                    <div class="text-cyber-green font-mono text-xs mb-4" id="question-timer">TEMPO: 15s</div>
+                                </div>
+
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-bold text-cyber-cyan mb-4 font-mono text-center" id="question-text">
+                                        Carregando pergunta...
+                                    </h3>
+                                </div>
+
+                                <div class="space-y-3" id="quiz-options">
+                                    <!-- Options will be populated by JavaScript -->
+                                </div>
+                            </div>
+
+                            <!-- Result Screen -->
+                            <div id="quiz-result" class="hidden text-center">
+                                <div class="mb-6">
+                                    <div class="text-6xl mb-4" id="result-icon">✅</div>
+                                    <h3 class="text-2xl font-bold mb-4 font-mono" id="result-status">Correto!</h3>
+                                    <p class="text-gray-300 font-mono text-sm mb-4" id="result-explanation">Explicação da resposta</p>
+                                    <div class="text-cyber-green font-mono text-lg font-bold" id="result-points">+10 pontos</div>
+                                </div>
+                                <button onclick="nextQuestion()" 
+                                        class="bg-gradient-to-r from-cyber-cyan to-cyber-green hover:from-cyber-pink hover:to-cyber-purple font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 neon-text font-mono">
+                                    >>> PRÓXIMA PERGUNTA
+                                </button>
+                            </div>
+
+                            <!-- Final Screen -->
+                            <div id="quiz-final" class="hidden text-center">
+                                <div class="mb-6">
+                                    <div class="text-6xl mb-4">🏆</div>
+                                    <h3 class="text-2xl font-bold text-cyber-green mb-4 font-mono">QUIZ COMPLETO</h3>
+                                    <div class="bg-cyber-dark/50 rounded-lg p-4 mb-6">
+                                        <div class="text-cyber-pink font-mono text-lg font-bold mb-2">RESULTADO FINAL</div>
+                                        <div class="space-y-2 text-sm font-mono">
+                                            <div class="flex justify-between">
+                                                <span>Pontuação:</span>
+                                                <span class="text-cyber-green" id="final-quiz-score">0</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span>Acertos:</span>
+                                                <span class="text-cyber-cyan" id="final-quiz-correct">0/10</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span>Precisão:</span>
+                                                <span class="text-cyber-purple" id="final-accuracy">0%</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span>Classificação:</span>
+                                                <span class="text-yellow-500" id="final-grade">F</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <button onclick="restartQuiz()" 
+                                            class="w-full bg-gradient-to-r from-cyber-green to-cyber-cyan hover:from-cyber-pink hover:to-cyber-purple font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 neon-text font-mono">
+                                        >>> REFAZER QUIZ
+                                    </button>
+                                    <button onclick="shareQuizScore()" 
+                                            class="w-full bg-gradient-to-r from-cyber-purple to-cyber-pink hover:from-cyber-cyan hover:to-cyber-green font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 neon-text font-mono">
+                                        >>> COMPARTILHAR RESULTADO
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ranking -->
+                    <div class="bg-cyber-gray/80 border border-cyber-purple/50 rounded-lg p-6 hologram-effect backdrop-blur-sm">
+                        <h3 class="text-xl font-bold text-cyber-purple mb-4 font-mono neon-text">[RANKING_QUIZ]</h3>
+                        
+                        <div class="space-y-3" id="quiz-leaderboard">
+                            <div class="flex justify-between items-center p-2 bg-cyber-dark/50 rounded border border-yellow-500/30">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-yellow-500 font-bold">1.</span>
+                                    <span class="text-white font-mono text-sm">AIExpert2025</span>
+                                </div>
+                                <span class="text-cyber-green font-bold">100</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 bg-cyber-dark/50 rounded border border-gray-500/30">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-gray-400 font-bold">2.</span>
+                                    <span class="text-white font-mono text-sm">TechPhilosopher</span>
+                                </div>
+                                <span class="text-cyber-green font-bold">95</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 bg-cyber-dark/50 rounded border border-orange-500/30">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-orange-500 font-bold">3.</span>
+                                    <span class="text-white font-mono text-sm">FutureThink</span>
+                                </div>
+                                <span class="text-cyber-green font-bold">90</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 bg-cyber-dark/50 rounded">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-gray-400 font-bold">4.</span>
+                                    <span class="text-white font-mono text-sm">CoexistenceGuru</span>
+                                </div>
+                                <span class="text-cyber-green font-bold">85</span>
+                            </div>
+                            <div class="flex justify-between items-center p-2 bg-cyber-dark/50 rounded">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-gray-400 font-bold">5.</span>
+                                    <span class="text-white font-mono text-sm">DigitalEthics</span>
+                                </div>
+                                <span class="text-cyber-green font-bold">80</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-3 bg-cyber-dark/50 rounded border border-cyber-cyan/30">
+                            <div class="text-cyber-cyan font-mono text-xs mb-1">SEU MELHOR:</div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white font-mono text-sm" id="player-quiz-rank">#-- Não Classificado</span>
+                                <span class="text-cyber-green font-bold" id="player-quiz-best">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Stats -->
+                        <div class="mt-6 p-4 bg-gradient-to-r from-cyber-cyan/20 to-cyber-green/20 rounded border border-cyber-cyan/50">
+                            <h4 class="text-cyber-cyan font-mono font-bold mb-2">[ESTATÍSTICAS]</h4>
+                            <div class="space-y-1 text-xs font-mono">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Quizzes Feitos:</span>
+                                    <span class="text-white" id="total-quizzes">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Média de Acertos:</span>
+                                    <span class="text-white" id="average-score">0%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Melhor Streak:</span>
+                                    <span class="text-white" id="best-streak">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Translated hero section content -->
         <section id="coexistence" class="py-20 px-4 bg-cyber-darker">
             <div class="max-w-7xl mx-auto">
                 <h2 class="text-4xl md:text-5xl font-cyber font-black text-center mb-16 text-cyber-cyan">Coexistência</h2>
@@ -510,12 +813,6 @@
         </div>
     </footer>
 
-    <script>
-        
-        function scrollToSection(sectionId) {
-            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
-        }
-    </script>
-
+    <script src="./script.js"></script>
 </body>
 </html>

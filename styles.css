@@ -1,0 +1,224 @@
+/* Enhanced Achievement Badges */
+.achievement-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.achievement-badge.locked {
+  border-color: #374151;
+  background: #1f2937;
+  opacity: 0.5;
+}
+
+.achievement-badge.unlocked {
+  border-color: #00ff41;
+  background: linear-gradient(45deg, #00ff41, #0891b2);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+  animation: achievement-glow 2s ease-in-out infinite alternate;
+}
+
+.achievement-badge.unlocked:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(0, 255, 65, 0.8);
+}
+
+@keyframes achievement-glow {
+  0% {
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 25px rgba(0, 255, 65, 0.8);
+  }
+}
+
+/* Choice Buttons */
+.choice-button {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.choice-button:hover {
+  transform: translateX(5px);
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+}
+
+.choice-button.correct {
+  border-color: #00ff41;
+  background: linear-gradient(90deg, rgba(0, 255, 65, 0.2), rgba(0, 255, 65, 0.1));
+  animation: correct-choice 0.5s ease-out;
+}
+
+.choice-button.incorrect {
+  border-color: #ff0080;
+  background: linear-gradient(90deg, rgba(255, 0, 128, 0.2), rgba(255, 0, 128, 0.1));
+  animation: incorrect-choice 0.5s ease-out;
+}
+
+@keyframes correct-choice {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.6);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes incorrect-choice {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Notification System */
+.notification {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  background: linear-gradient(45deg, #0a0a0f, #1e1e2f);
+  border: 2px solid #00ff41;
+  border-radius: 8px;
+  padding: 16px;
+  color: white;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  z-index: 1000;
+  animation: notification-slide 0.5s ease-out;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+}
+
+@keyframes notification-slide {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Timer Animation */
+.timer-warning {
+  animation: timer-pulse 1s ease-in-out infinite;
+}
+
+@keyframes timer-pulse {
+  0%,
+  100% {
+    color: #ff0080;
+  }
+  50% {
+    color: #ff4444;
+  }
+}
+
+/* Score Animation */
+.score-popup {
+  position: absolute;
+  top: -30px;
+  right: 0;
+  color: #00ff41;
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+  animation: score-float 2s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes score-float {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+}
+
+/* Level Up Effect */
+.level-up-effect {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(45deg, #00ff41, #0891b2);
+  color: black;
+  padding: 20px 40px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+  z-index: 9999;
+  animation: level-up-animation 3s ease-in-out forwards;
+  box-shadow: 0 0 50px rgba(0, 255, 65, 0.8);
+}
+
+@keyframes level-up-animation {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+
+/* Adding missing matrix-rain animation for particles */
+@keyframes matrix-rain {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.3;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Additional cyberpunk styles for enhanced visual effects */
+.matrix-particles {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #00ff41;
+  border-radius: 50%;
+  animation: matrix-rain linear infinite;
+  box-shadow: 0 0 6px #00ff41, 0 0 12px #00ff41;
+}
+
